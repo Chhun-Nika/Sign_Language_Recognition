@@ -1,0 +1,13 @@
+# Initial project defaults. Fill in values when the dataset and model settings are finalized.
+data:
+  classes: 26
+  split:
+    train: 0.70
+    validation: 0.15
+    test: 0.15
+  image_size: null
+
+training:
+  seed: null
+  batch_size: null
+  epochs: null

@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Local datasets and generated artifacts
+data/raw/*
+data/processed/*
+!data/raw/README.md
+!data/processed/README.md
+models/*
+!models/README.md
+outputs/*
+!outputs/README.md
+!outputs/metrics/README.md
+!outputs/figures/README.md
+
+# Notebook-generated checkpoints
+.ipynb_checkpoints/
