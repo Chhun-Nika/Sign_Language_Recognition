@@ -1,13 +1,16 @@
-# Initial project defaults. Fill in values when the dataset and model settings are finalized.
 data:
   classes: 26
+  class_order: "A-Z"
+  manifest: "data/processed/splits.csv"
   split:
     train: 0.70
     validation: 0.15
-    test: 0.15
-  image_size: null
+    internal_test: 0.15
+  image_size: [128, 128]
+  channels: 3
+  pixel_range: [0.0, 1.0]
 
 training:
-  seed: null
+  seed: 42
   batch_size: null
   epochs: null
