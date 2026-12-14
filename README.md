@@ -11,4 +11,12 @@ This project explores CNN-based classification of isolated ASL alphabet images (
 - `src/asl_recognition/` - reusable data, model, training, evaluation, and prediction code.
 - `outputs/` - generated metrics and figures.
 
-The package structure is an initial scaffold. Implementation choices and setup commands will be added as the framework and workflow are selected.
+## Data workflow
+
+Install the project dependencies in the active environment:
+
+```bash
+pip install -r requirements.txt
+```
+
+Run the numbered notebooks in `notebooks/` order. `01_eda.ipynb` reviews the raw dataset; `02_preprocessing.ipynb` writes the local `data/processed/splits.csv` manifest. The TensorFlow loader in `src/asl_recognition/data/` reads that manifest and lazily decodes, resizes, and normalizes images for training. See [`data/README.md`](data/README.md) for the dataset decision and [`src/asl_recognition/data/README.md`](src/asl_recognition/data/README.md) for loader usage.

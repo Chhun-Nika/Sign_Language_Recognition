@@ -1,3 +1,7 @@
 # Processed data
 
-Store derived data products here, such as cleaned indexes, split manifests, or resized copies if needed. The planned split is 70% training, 15% validation, and 15% held-out test data. Keep the test split separate from training and model tuning.
+`splits.csv` is generated locally by running `notebooks/02_preprocessing.ipynb` after the dataset is placed in `data/raw/ASL_Dataset/`. It is intentionally gitignored because it is reproducible from the raw dataset and notebook.
+
+The manifest contains `path`, `label`, `label_id`, and `split` columns. Its split values are `train`, `validation`, and `internal_test`; paths are relative to the project root. The fixed random seed is 42, and the target proportions are 70% / 15% / 15%, stratified by A–Z class.
+
+The TensorFlow loader in `src/asl_recognition/data/dataset.py` reads this manifest to construct a split. Do not use the internal test split for training or model selection. The small provided Kaggle `Test` folder remains separate.
