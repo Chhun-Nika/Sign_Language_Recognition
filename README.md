@@ -7,6 +7,7 @@ This project explores CNN-based classification of isolated ASL alphabet images (
 - `configs/` - shared configuration such as image size and training settings.
 - `data/` - dataset guidance and local raw/processed data.
 - `notebooks/` - exploratory and experimental notebooks.
+- `experiments/` - an index with a separate folder and record for each model run.
 - `models/` - saved model checkpoints; large generated files stay out of source control.
 - `src/asl_recognition/` - reusable data, model, training, evaluation, and prediction code.
 - `outputs/` - generated metrics and figures.
