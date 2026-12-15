@@ -12,5 +12,10 @@ data:
 
 training:
   seed: 42
-  batch_size: null
-  epochs: null
+  batch_size: 64
+  epochs: 20
+  learning_rate: 0.001
+  early_stopping_patience: 4
+  checkpoint_monitor: "val_accuracy"
+  checkpoint_mode: "max"
+  class_weighting: "balanced_inverse_frequency"
