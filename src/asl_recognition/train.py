@@ -79,8 +79,12 @@ def train_baseline(
     expected_shape = (batch_size, image_size[0], image_size[1], 3)
     if tuple(images.shape) != expected_shape or labels.dtype != tf.int32:
         raise ValueError(f"Unexpected training batch contract: images={images.shape}, labels={labels.dtype}")
-    if float(tf.reduce_min(images)) < 0.0 or float(tf.reduce_max(images)) > 1.0:
+    pixel_min = float(tf.reduce_min(images))
+    pixel_max = float(tf.reduce_max(images))
+    # Allow only negligible floating-point rounding around the expected range.
+    if pixel_min < -1e-6 or pixel_max > 1.0 + 1e-6:
         raise ValueError("Training images must be normalized to [0, 1]")
+    images = tf.clip_by_value(images, 0.0, 1.0)
 
     model = compile_classifier(
         build_baseline_cnn(input_shape=(image_size[0], image_size[1], 3), num_classes=len(CLASS_NAMES)),

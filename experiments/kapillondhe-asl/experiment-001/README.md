@@ -4,7 +4,7 @@
 
 ## Data and input
 
-- Dataset: A–Z classes from the raw `Train` folder, using the local `../../data/processed/splits.csv` manifest.
+- Dataset: A–Z classes from the raw `Train` folder, using the local `../../../data/processed/splits.csv` manifest.
 - Training: 107,647 images; validation: 23,059 images.
 - Internal test: 23,082 images; not used in this experiment.
 - Input: RGB images resized to 128 × 128 and normalized to float32 `[0, 1]` by the TensorFlow input pipeline.
@@ -19,7 +19,7 @@
 - Loss and metric: sparse categorical cross-entropy and accuracy.
 - Batch size: 64; epochs: 1; random seed: 42.
 - Class weights: inverse-frequency weights calculated from the training split.
-- Checkpoint selection: highest validation accuracy; saved locally at `../../models/asl_baseline.keras` (gitignored).
+- Checkpoint selection: highest validation accuracy; saved locally at `../../../models/asl_baseline.keras` (gitignored).
 - Runtime recorded by the notebook: 1,032 seconds for the epoch.
 
 ## Results
@@ -36,7 +36,7 @@ Training accuracy is about 18.5 percentage points above validation accuracy, and
 
 ## Reproduction and artifacts
 
-- Notebook: [`notebooks/03_model_training.ipynb`](../../notebooks/03_model_training.ipynb)
-- Recorded history and run summary: `../../outputs/metrics/baseline_history.csv` and `../../outputs/metrics/baseline_summary.json` (local, gitignored artifacts).
-- Saved checkpoint: `../../models/asl_baseline.keras` (local, gitignored artifact).
+- Notebook workflow: [`notebooks/03_model_training.ipynb`](../../../notebooks/03_model_training.ipynb). To reproduce this first run, set `EPOCHS = 1` and use the `baseline` checkpoint, history, and summary filenames recorded below; the current notebook may be configured for a later run.
+- Recorded history and run summary: `../../../outputs/metrics/baseline_history.csv` and `../../../outputs/metrics/baseline_summary.json` (local, gitignored artifacts).
+- Saved checkpoint: `../../../models/asl_baseline.keras` (local, gitignored artifact).
 - For the next experiment, keep the data split fixed and record any changes to architecture, optimizer, learning rate, batch size, epochs, augmentation, or class weighting alongside the new train/validation metrics.

@@ -22,6 +22,36 @@ pip install -r requirements.txt
 
 Run the numbered notebooks in `notebooks/` order. `01_eda.ipynb` reviews the raw dataset; `02_preprocessing.ipynb` writes the local `data/processed/splits.csv` manifest. The TensorFlow loader in `src/asl_recognition/data/` reads that manifest and lazily decodes, resizes, and normalizes images for training. See [`data/README.md`](data/README.md) for the dataset decision and [`src/asl_recognition/data/README.md`](src/asl_recognition/data/README.md) for loader usage.
 
+## Apple silicon GPU setup
+
+On an M-series Mac, use a separate Python 3.12 environment with TensorFlow Metal. The existing `.venv` can still be used for other work. If `uv` is installed, create the GPU environment from the project directory with:
+
+```bash
+uv python install 3.12
+uv venv --python 3.12 .venv-gpu
+uv pip install --python .venv-gpu/bin/python -r requirements-gpu-macos.txt
+```
+
+Register the environment as a Jupyter kernel:
+
+```bash
+.venv-gpu/bin/python -m ipykernel install --user --name asl-gpu --display-name "ASL GPU (Python 3.12)"
+```
+
+Open `notebooks/03_model_training.ipynb` in VS Code and choose **Select Kernel → Jupyter Kernels → ASL GPU (Python 3.12)**. If it is not listed immediately, reload the VS Code window. After running the notebook's import cell, check GPU detection in a cell:
+
+```python
+print(tf.config.list_physical_devices("GPU"))
+```
+
+The output should include `PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU')`. TensorFlow uses the detected GPU automatically for supported operations; the image loader and some operations may still run on the CPU. If the list is empty, confirm that the notebook is using `.venv-gpu/bin/python`, then restart the kernel.
+
+For command-line training on the Mac, run:
+
+```bash
+PYTHONPATH=src .venv-gpu/bin/python -m asl_recognition.train --epochs 5 --batch-size 64
+```
+
 ## Train the CNN baseline
 
 After running `02_preprocessing.ipynb` successfully, activate the virtual environment and train the baseline from Windows PowerShell:

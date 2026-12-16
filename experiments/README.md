@@ -1,7 +1,15 @@
 # Experiment index
 
-Each experiment has its own folder with a README for its setup, results, and interpretation, plus relevant plots or artifacts. Add new runs as `experiment-002/`, `experiment-003/`, and so on; keep one run per folder so comparisons remain clear.
+Experiments are grouped by dataset source. Numbering starts at 001 within each dataset group. Each run has a README recording its setup, results, and interpretation.
 
-| ID | Experiment | Summary |
-|---|---|---|
-| [Experiment 001](experiment-001/README.md) | One-epoch CNN baseline | Training accuracy 70.67%; validation accuracy 52.20%. |
+## kapillondhe/american-sign-language
+
+- [Experiment 001](kapillondhe-asl/experiment-001/README.md) — one-epoch CNN baseline; validation accuracy 52.20%.
+- [Experiment 002](kapillondhe-asl/experiment-002/README.md) — five-epoch CNN; validation accuracy 99.16%, internal test accuracy 99.20%.
+
+## ASL Alphabet Dataset
+
+- [Experiment 001](asl-alphabet/experiment-001/README.md) — balanced 500-images-per-letter CNN baseline; best validation accuracy 12.41% at epoch 5. Full internal test evaluation is pending.
+- [Experiment 002](asl-alphabet/experiment-002/README.md) — 20-epoch cap with early stopping; stopped at epoch 10, best validation accuracy 16.97% at epoch 6. Internal test evaluation not performed.
+
+- [Experiment 003](asl-alphabet/experiment-003/README.md) — planned run on 700 square images per letter with the existing CNN baseline; training not yet recorded.

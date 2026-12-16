@@ -1,0 +1,7 @@
+-r requirements.txt
+
+# Tested together on Apple silicon with Python 3.12.
+tensorflow==2.16.2
+tensorflow-metal==1.2.0
+keras==3.3.3
+ipykernel>=6.29,<7

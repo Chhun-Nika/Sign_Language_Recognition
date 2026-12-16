@@ -12,6 +12,12 @@ The provided A–Z `Test` folder is only 0.0676% of the A–Z images, so it is k
 
 The EDA's SHA-256 check found no byte-for-byte duplicates within raw A–Z `Train` or between raw A–Z `Train` and `Test`. Visually similar images with different file contents were not checked. Raw files remain unchanged.
 
+## Dataset direction after Experiment 002
+
+The baseline reached 99.16% validation accuracy and 99.20% accuracy on all 23,082 images in the internal test split. These results show strong performance on held-out images from the current source, but they do not establish performance on images captured in different settings. In particular, the current dataset has a consistent background and capture style, while an example from the supplied `Test` folder was misclassified despite being labeled A. A single image is not enough to measure external performance, but it motivates improving dataset diversity.
+
+The next dataset work will investigate adding or replacing data with examples that vary in background, lighting, hand position, and skin tone. No replacement dataset has been selected yet. Keep the current dataset, split manifest, and Experiment 002 results as the baseline for comparison. Treat the new dataset as a separate experiment; document its source, licensing, label mapping, class counts, and split strategy before training. Do not mix data sources across train and test in a way that could put near-identical captures in different splits.
+
 ## Recreate the manifest and TensorFlow datasets
 
 1. Place the downloaded archive under `data/raw/ASL_Dataset/` without changing its contents.

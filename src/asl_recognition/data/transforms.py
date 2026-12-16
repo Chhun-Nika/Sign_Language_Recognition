@@ -27,13 +27,16 @@ def load_image(path: tf.Tensor, image_size: Sequence[int] = DEFAULT_IMAGE_SIZE) 
     image = tf.io.decode_image(image_bytes, channels=3, expand_animations=False)
     image.set_shape((None, None, 3))
 
-    # Convert uint8 [0, 255] pixels to float32 [0, 1] exactly once.
-    image = tf.image.convert_image_dtype(image, tf.float32)
+    # Resize while pixels are still uint8 in the [0, 255] range. TensorFlow's
+    # resize returns float32, so scale explicitly afterwards.
     image = tf.image.resize(
         image,
         size=(int(image_size[0]), int(image_size[1])),
         method=tf.image.ResizeMethod.BILINEAR,
         antialias=True,
     )
+    image = image / 255.0
+    # Guard against tiny interpolation rounding outside the documented range.
+    image = tf.clip_by_value(image, 0.0, 1.0)
     image.set_shape((int(image_size[0]), int(image_size[1]), 3))
     return image

@@ -3,6 +3,8 @@ __pycache__/
 *.py[cod]
 *.egg-info/
 .venv/
+.venv-gpu/
+.uv-python/
 venv/
 
 # Local datasets and generated artifacts
