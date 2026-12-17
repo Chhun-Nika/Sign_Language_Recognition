@@ -49,6 +49,7 @@ def train_baseline(
     image_size: tuple[int, int] = (128, 128),
     learning_rate: float = 1e-3,
     patience: int = 4,
+    augmentation_factors: tuple[float, float, float] = (0.05, 0.05, 0.10),
 ) -> dict[str, object]:
     """Train and select a checkpoint by highest validation accuracy.
 
@@ -87,7 +88,11 @@ def train_baseline(
     images = tf.clip_by_value(images, 0.0, 1.0)
 
     model = compile_classifier(
-        build_baseline_cnn(input_shape=(image_size[0], image_size[1], 3), num_classes=len(CLASS_NAMES)),
+        build_baseline_cnn(
+            input_shape=(image_size[0], image_size[1], 3),
+            num_classes=len(CLASS_NAMES),
+            augmentation_factors=augmentation_factors,
+        ),
         learning_rate=learning_rate,
     )
     checkpoint.parent.mkdir(parents=True, exist_ok=True)
@@ -109,7 +114,12 @@ def train_baseline(
         "framework": f"TensorFlow {tf.__version__}",
         "architecture": "3-block CNN (32, 64, 128 filters), BatchNorm, max pooling, global average pooling, dropout, and 26-way softmax",
         "preprocessing": "RGB, 128x128, float32 [0, 1] from asl_recognition.data",
-        "augmentation": "rotation, translation, and zoom only; no horizontal flips",
+        "augmentation": {
+            "rotation_factor": augmentation_factors[0],
+            "translation_factor": augmentation_factors[1],
+            "zoom_factor": augmentation_factors[2],
+            "horizontal_flip": False,
+        },
         "label_mapping": "A=0 through Z=25",
         "seed": seed,
         "batch_size": batch_size,

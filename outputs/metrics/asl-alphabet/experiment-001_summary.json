@@ -1,0 +1,21 @@
+{
+  "framework": "TensorFlow 2.16.2",
+  "architecture": "3-block CNN (32, 64, 128 filters), BatchNorm, max pooling, global average pooling, dropout, and 26-way softmax",
+  "preprocessing": "RGB, 128x128, float32 [0, 1] from asl_recognition.data",
+  "augmentation": "rotation, translation, and zoom only; no horizontal flips",
+  "label_mapping": "A=0 through Z=25",
+  "seed": 42,
+  "batch_size": 64,
+  "requested_epochs": 5,
+  "completed_epochs": 5,
+  "optimizer": "Adam(learning_rate=0.001)",
+  "loss": "SparseCategoricalCrossentropy",
+  "class_weighting": "inverse-frequency balanced weights from training data",
+  "checkpoint_selection": "highest validation accuracy; earliest epoch wins ties",
+  "best_epoch": 5,
+  "best_validation_accuracy": 0.12410256266593933,
+  "best_validation_loss": 2.9337801933288574,
+  "checkpoint": "/Users/nikachhun/Documents/Uni/Year_4/Fundamentals of ML/ML_final_proj/sign_language_recognition/models/asl-alphabet/experiment-001.keras",
+  "history": "/Users/nikachhun/Documents/Uni/Year_4/Fundamentals of ML/ML_final_proj/sign_language_recognition/outputs/metrics/asl-alphabet/experiment-001_history.csv",
+  "internal_test_used": false
+}

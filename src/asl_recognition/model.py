@@ -9,6 +9,7 @@ def build_baseline_cnn(
     input_shape: tuple[int, int, int] = (128, 128, 3),
     num_classes: int = 26,
     dropout_rate: float = 0.30,
+    augmentation_factors: tuple[float, float, float] = (0.05, 0.05, 0.10),
 ) -> tf.keras.Model:
     """Create an uncompiled CNN baseline with training-only augmentation.
 
@@ -23,14 +24,21 @@ def build_baseline_cnn(
         raise ValueError("num_classes must be at least 2")
     if not 0.0 <= dropout_rate < 1.0:
         raise ValueError("dropout_rate must be in [0, 1)")
+    if len(augmentation_factors) != 3 or any(factor < 0.0 for factor in augmentation_factors):
+        raise ValueError("augmentation_factors must be non-negative (rotation, translation, zoom)")
 
-    augmentation = tf.keras.Sequential(
-        [
-            tf.keras.layers.RandomRotation(0.05),
-            tf.keras.layers.RandomTranslation(0.05, 0.05),
-            tf.keras.layers.RandomZoom(0.10, 0.10),
-        ],
-        name="training_augmentation",
+    rotation_factor, translation_factor, zoom_factor = augmentation_factors
+    augmentation_layers = []
+    if rotation_factor:
+        augmentation_layers.append(tf.keras.layers.RandomRotation(rotation_factor))
+    if translation_factor:
+        augmentation_layers.append(tf.keras.layers.RandomTranslation(translation_factor, translation_factor))
+    if zoom_factor:
+        augmentation_layers.append(tf.keras.layers.RandomZoom(zoom_factor, zoom_factor))
+    augmentation = (
+        tf.keras.Sequential(augmentation_layers, name="training_augmentation")
+        if augmentation_layers
+        else tf.keras.layers.Identity(name="training_augmentation")
     )
     inputs = tf.keras.Input(shape=input_shape, name="image")
     x = augmentation(inputs)
