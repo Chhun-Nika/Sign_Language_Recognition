@@ -15,3 +15,5 @@ Experiments are grouped by dataset source. Numbering starts at 001 within each d
 - [Experiment 003](asl-alphabet/experiment-003/README.md) — CNN hyperparameter study using 1,000 square images per letter; Run 01 best validation accuracy 57.51% at epoch 12, internal test pending.
 
 - [Experiment 004](asl-alphabet/experiment-004/README.md) — CNN with all augmentation disabled; configured, training pending.
+
+- [Experiment 005](asl-alphabet/experiment-005/README.md) — ImageNet-pretrained ResNet50 transfer learning; configured, training pending.
