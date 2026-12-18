@@ -64,6 +64,17 @@ python -m asl_recognition.train --epochs 20 --batch-size 64
 
 The workflow uses only the `train` and `validation` splits. It saves the validation-selected checkpoint to `models/asl_baseline.keras`, the epoch history to `outputs/metrics/baseline_history.csv`, and the run summary to `outputs/metrics/baseline_summary.json`. The `internal_test` split is reserved for final evaluation and is not used during training.
 
+## Final internal-test evaluation
+
+After selecting a checkpoint using validation performance, evaluate it once on the held-out `internal_test` split. The evaluator saves overall metrics, per-class precision/recall/F1 metrics, and a confusion-matrix image:
+
+```powershell
+$env:PYTHONPATH = "src"
+python -m asl_recognition.evaluate --checkpoint models/asl-alphabet/experiment-005-resnet50.keras --model-kind resnet50 --batch-size 16
+```
+
+For a custom CNN checkpoint, omit `--model-kind` or use `--model-kind baseline`. Do not use internal-test results to choose training settings or a checkpoint.
+
 ## Try an image with the ResNet50 app
 
 The Streamlit interface uses the Experiment 005 ResNet50 checkpoint. It accepts PNG or JPEG uploads and also offers a live webcam mode. The page uses a two-card layout: image upload or webcam preview on the left, with the current prediction and top-five A–Z scores on the right. Live frames are passed through immediately while a background worker updates predictions at up to 2.5 times per second, depending on device speed. Both modes use the same 224 × 224 ResNet50 preprocessing and A–Z classifier.

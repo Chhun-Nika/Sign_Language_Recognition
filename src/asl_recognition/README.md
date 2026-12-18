@@ -15,3 +15,15 @@ PYTHONPATH=src python -m asl_recognition.train
 On Windows PowerShell, use `$env:PYTHONPATH = "src"` before the command. The workflow loads only `train` and `validation`, uses inverse-frequency class weights, and selects the checkpoint with the highest validation accuracy. It never loads `internal_test`.
 
 Default artifacts are `models/asl_baseline.keras`, `outputs/metrics/baseline_history.csv`, and `outputs/metrics/baseline_summary.json`.
+
+## Final evaluation
+
+`evaluate.py` evaluates a selected checkpoint on `internal_test` only. It saves loss, accuracy, macro and weighted precision/recall/F1 metrics to JSON; per-class metrics to CSV; and a labelled confusion matrix to PNG.
+
+```bash
+PYTHONPATH=src python -m asl_recognition.evaluate \
+  --checkpoint models/asl-alphabet/experiment-005-resnet50.keras \
+  --model-kind resnet50 --batch-size 16
+```
+
+Use `--model-kind baseline` for the custom 128 × 128 CNN, or `auto` to infer the kind from the checkpoint input shape. Run this only after validation-based model selection.
