@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import numpy as np
 import tensorflow as tf
 
 from .data.dataset import CLASS_NAMES
@@ -51,6 +52,43 @@ def predict_resnet50_image(
         raise ValueError("top_k must be a positive integer")
 
     image = preprocess_resnet50_image(image_bytes)
+    probabilities = model(image[tf.newaxis, ...], training=False)
+    probabilities = tf.reshape(probabilities, (-1,)).numpy()
+    if len(probabilities) != len(CLASS_NAMES):
+        raise ValueError(
+            f"Expected {len(CLASS_NAMES)} output scores for A–Z; "
+            f"received {len(probabilities)}."
+        )
+
+    k = min(top_k, len(CLASS_NAMES))
+    top_indices = tf.math.top_k(probabilities, k=k).indices.numpy()
+    return [
+        (CLASS_NAMES[int(index)], float(probabilities[int(index)]))
+        for index in top_indices
+    ]
+
+
+def predict_resnet50_frame(
+    model: tf.keras.Model,
+    frame_rgb: np.ndarray,
+    top_k: int = 5,
+) -> list[tuple[str, float]]:
+    """Predict an already-decoded RGB webcam frame with the ResNet50 model."""
+    if top_k <= 0:
+        raise ValueError("top_k must be a positive integer")
+    if frame_rgb.ndim != 3 or frame_rgb.shape[-1] != 3:
+        raise ValueError("Webcam frames must be RGB images with three channels")
+
+    image = tf.convert_to_tensor(frame_rgb, dtype=tf.uint8)
+    image = tf.image.resize(
+        image,
+        RESNET_IMAGE_SIZE,
+        method=tf.image.ResizeMethod.BILINEAR,
+        antialias=True,
+    )
+    image = tf.keras.applications.resnet50.preprocess_input(image)
+    image.set_shape((*RESNET_IMAGE_SIZE, 3))
+
     probabilities = model(image[tf.newaxis, ...], training=False)
     probabilities = tf.reshape(probabilities, (-1,)).numpy()
     if len(probabilities) != len(CLASS_NAMES):

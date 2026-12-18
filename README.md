@@ -66,7 +66,7 @@ The workflow uses only the `train` and `validation` splits. It saves the validat
 
 ## Try an image with the ResNet50 app
 
-The first Streamlit interface uses the Experiment 005 ResNet50 checkpoint. It accepts one PNG or JPEG image, previews it, and displays the top five A–Z scores. The upload and future camera capture use the same prediction preprocessing: RGB decode, resize to 224 × 224, then ResNet50 preprocessing.
+The Streamlit interface uses the Experiment 005 ResNet50 checkpoint. It accepts PNG or JPEG uploads and also offers a live webcam mode. The page uses a two-card layout: image upload or webcam preview on the left, with the current prediction and top-five A–Z scores on the right. Live frames are passed through immediately while a background worker updates predictions at up to 2.5 times per second, depending on device speed. Both modes use the same 224 × 224 ResNet50 preprocessing and A–Z classifier.
 
 Install project dependencies if needed, then start the app from this directory:
 
@@ -74,4 +74,4 @@ Install project dependencies if needed, then start the app from this directory:
 PYTHONPATH=src streamlit run src/asl_recognition/app.py
 ```
 
-The checkpoint must be present at `models/asl-alphabet/experiment-005-resnet50.keras`. This checkpoint is local and excluded from source control, so copy or train it on the machine running the app. The camera photo workflow can be added after image upload is confirmed working; Streamlit captures a still photo rather than continuous video.
+The checkpoint must be present at `models/asl-alphabet/experiment-005-resnet50.keras`. This checkpoint is local and excluded from source control, so copy or train it on the machine running the app. For live mode, choose **Live webcam** and allow camera access in your browser. Select **Upload image** to return to single-image prediction.

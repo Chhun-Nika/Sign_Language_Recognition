@@ -3,3 +3,4 @@ Pillow>=10.0
 matplotlib>=3.8
 tensorflow>=2.15,<3.0
 streamlit>=1.40
+streamlit-webrtc>=0.77,<1.0
