@@ -63,3 +63,15 @@ python -m asl_recognition.train --epochs 20 --batch-size 64
 ```
 
 The workflow uses only the `train` and `validation` splits. It saves the validation-selected checkpoint to `models/asl_baseline.keras`, the epoch history to `outputs/metrics/baseline_history.csv`, and the run summary to `outputs/metrics/baseline_summary.json`. The `internal_test` split is reserved for final evaluation and is not used during training.
+
+## Try an image with the ResNet50 app
+
+The first Streamlit interface uses the Experiment 005 ResNet50 checkpoint. It accepts one PNG or JPEG image, previews it, and displays the top five A–Z scores. The upload and future camera capture use the same prediction preprocessing: RGB decode, resize to 224 × 224, then ResNet50 preprocessing.
+
+Install project dependencies if needed, then start the app from this directory:
+
+```bash
+PYTHONPATH=src streamlit run src/asl_recognition/app.py
+```
+
+The checkpoint must be present at `models/asl-alphabet/experiment-005-resnet50.keras`. This checkpoint is local and excluded from source control, so copy or train it on the machine running the app. The camera photo workflow can be added after image upload is confirmed working; Streamlit captures a still photo rather than continuous video.
