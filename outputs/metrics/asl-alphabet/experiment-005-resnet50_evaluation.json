@@ -1,0 +1,16 @@
+{
+  "checkpoint": "/Users/nikachhun/Documents/Uni/Year_4/Fundamentals of ML/ML_final_proj/sign_language_recognition/models/asl-alphabet/experiment-005-resnet50.keras",
+  "model_kind": "resnet50",
+  "split": "internal_test",
+  "loss": 0.17756079137325287,
+  "accuracy": 0.95,
+  "macro_precision": 0.9516457862743969,
+  "macro_recall": 0.9500000000000001,
+  "macro_f1_score": 0.9499326804669921,
+  "weighted_precision": 0.9516457862743968,
+  "weighted_recall": 0.95,
+  "weighted_f1_score": 0.9499326804669921,
+  "images_evaluated": 3900,
+  "class_metrics_path": "/Users/nikachhun/Documents/Uni/Year_4/Fundamentals of ML/ML_final_proj/sign_language_recognition/outputs/metrics/asl-alphabet/experiment-005-resnet50_class_metrics.csv",
+  "confusion_matrix_path": "/Users/nikachhun/Documents/Uni/Year_4/Fundamentals of ML/ML_final_proj/sign_language_recognition/outputs/figures/experiment-005-resnet50_confusion_matrix.png"
+}
